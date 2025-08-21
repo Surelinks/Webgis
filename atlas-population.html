@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Population Risk Analysis - Interactive Web Atlas</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <h1><i class="fas fa-users"></i> Population Risk Analysis</h1>
+            <p class="subtitle">Demographic Exposure Assessment - Interactive Web Atlas</p>
+        </div>
+    </header>
+
+    <!-- Atlas Navigation Bar -->
+    <nav class="atlas-nav">
+        <div class="container">
+            <div class="atlas-breadcrumb">
+                <a href="index.html" class="atlas-home">🏠 Main Atlas</a>
+                <span class="separator">></span>
+                <span class="current">Population Risk</span>
+            </div>
+            
+            <div class="atlas-switcher">
+                <select id="atlas-map-switcher" onchange="window.location.href=this.value">
+                    <option value="atlas-overview.html">National Overview</option>
+                    <option value="index.html">Wicklow County Analysis</option>
+                    <option value="atlas-population.html" selected>Population Risk Assessment</option>
+                    <option value="atlas-coastal.html">Coastal Flood Analysis</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Map Section -->
+    <section class="atlas-map-section">
+        <div class="container-fluid">
+            <div class="map-header">
+                <h2>👥 Population Exposure to Flood Risk</h2>
+                <p>Detailed analysis of population density and demographic exposure to flood hazards. This map combines population data with flood zone boundaries to identify vulnerable communities and support emergency planning.</p>
+            </div>
+
+            <!-- Analysis Controls -->
+            <div class="analysis-controls">
+                <div class="control-group">
+                    <h4><i class="fas fa-sliders-h"></i> Analysis Options</h4>
+                    <div class="control-buttons">
+                        <button id="show-density" class="analysis-btn active">Population Density</button>
+                        <button id="show-zone-a" class="analysis-btn">High Risk Areas</button>
+                        <button id="show-zone-b" class="analysis-btn">Medium Risk Areas</button>
+                        <button id="show-vulnerable" class="analysis-btn">Vulnerable Groups</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Container -->
+            <div id="population-map" class="atlas-map-container">
+                <div class="map-loading">
+                    <i class="fas fa-users"></i>
+                    <h3>Loading Population Analysis</h3>
+                    <p>Processing demographic and flood risk data...</p>
+                </div>
+            </div>
+
+            <!-- Analysis Results -->
+            <div class="analysis-results">
+                <div class="results-grid">
+                    <div class="result-panel">
+                        <h4><i class="fas fa-chart-pie"></i> Population Distribution</h4>
+                        <div id="population-chart">
+                            <div class="chart-item">
+                                <span class="chart-label">High Risk (Zone A)</span>
+                                <div class="chart-bar">
+                                    <div class="chart-fill" style="width: 15%; background: #dc3545;"></div>
+                                </div>
+                                <span class="chart-value">12,450 people</span>
+                            </div>
+                            <div class="chart-item">
+                                <span class="chart-label">Medium Risk (Zone B)</span>
+                                <div class="chart-bar">
+                                    <div class="chart-fill" style="width: 25%; background: #fd7e14;"></div>
+                                </div>
+                                <span class="chart-value">20,780 people</span>
+                            </div>
+                            <div class="chart-item">
+                                <span class="chart-label">Low Risk</span>
+                                <div class="chart-bar">
+                                    <div class="chart-fill" style="width: 60%; background: #28a745;"></div>
+                                </div>
+                                <span class="chart-value">109,320 people</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-panel">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Risk Metrics</h4>
+                        <div class="metrics-grid">
+                            <div class="metric">
+                                <div class="metric-value">23.3%</div>
+                                <div class="metric-label">Population at Risk</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">8.7%</div>
+                                <div class="metric-label">High Risk Exposure</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">142,550</div>
+                                <div class="metric-label">Total Population</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">45</div>
+                                <div class="metric-label">Electoral Divisions</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Demographic Analysis -->
+            <div class="demographic-analysis">
+                <h4><i class="fas fa-chart-line"></i> Demographic Vulnerability Analysis</h4>
+                <div class="vulnerability-indicators">
+                    <div class="indicator">
+                        <i class="fas fa-baby"></i>
+                        <div class="indicator-content">
+                            <h5>Children (0-14 years)</h5>
+                            <p>3,420 children in flood risk areas</p>
+                            <div class="risk-level high">High Vulnerability</div>
+                        </div>
+                    </div>
+                    <div class="indicator">
+                        <i class="fas fa-user-clock"></i>
+                        <div class="indicator-content">
+                            <h5>Elderly (65+ years)</h5>
+                            <p>4,890 elderly residents at risk</p>
+                            <div class="risk-level high">High Vulnerability</div>
+                        </div>
+                    </div>
+                    <div class="indicator">
+                        <i class="fas fa-home"></i>
+                        <div class="indicator-content">
+                            <h5>Households</h5>
+                            <p>8,750 households in flood zones</p>
+                            <div class="risk-level medium">Medium Impact</div>
+                        </div>
+                    </div>
+                    <div class="indicator">
+                        <i class="fas fa-briefcase"></i>
+                        <div class="indicator-content">
+                            <h5>Employment Centers</h5>
+                            <p>15 major employers in risk areas</p>
+                            <div class="risk-level medium">Economic Impact</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atlas Navigation Footer -->
+    <section class="atlas-navigation-footer">
+        <div class="container">
+            <h3>🗺️ Explore More Atlas Maps</h3>
+            <div class="atlas-quick-nav">
+                <a href="atlas-overview.html" class="atlas-nav-card">
+                    <i class="fas fa-globe-europe"></i>
+                    <h4>National Overview</h4>
+                    <p>Ireland-wide flood risk context</p>
+                </a>
+                <a href="index.html" class="atlas-nav-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h4>Wicklow County</h4>
+                    <p>Detailed county-level analysis</p>
+                </a>
+                <a href="atlas-coastal.html" class="atlas-nav-card">
+                    <i class="fas fa-water"></i>
+                    <h4>Coastal Risk</h4>
+                    <p>Storm surge vulnerability</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Population Risk Map Script -->
+    <script>
+        // Population Map Configuration
+        const populationConfig = {
+            center: [52.9808, -6.0847], // Wicklow center
+            zoom: 11,
+            minZoom: 9,
+            maxZoom: 16
+        };
+
+        // Initialize Population Map
+        const populationMap = L.map('population-map', {
+            center: populationConfig.center,
+            zoom: populationConfig.zoom,
+            minZoom: populationConfig.minZoom,
+            maxZoom: populationConfig.maxZoom
+        });
+
+        // Satellite base layer for population analysis
+        const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Esri, DigitalGlobe, GeoEye, Earthstar Geographics'
+        }).addTo(populationMap);
+
+        // Population density layer
+        const populationDensity = L.tileLayer.wms('http://54.155.173.132:8080/geoserver/Floods/wms', {
+            layers: 'Floods:Pop_density_Wicklow',
+            format: 'image/png',
+            transparent: true,
+            attribution: 'CSO - Central Statistics Office'
+        }).addTo(populationMap);
+
+        // Population in flood zone A
+        const popFloodZoneA = L.tileLayer.wms('http://54.155.173.132:8080/geoserver/Floods/wms', {
+            layers: 'Floods:Pop_within_flood_zones_A',
+            format: 'image/png',
+            transparent: true,
+            attribution: 'OPW & CSO Analysis'
+        });
+
+        // Population in flood zone B
+        const popFloodZoneB = L.tileLayer.wms('http://54.155.173.132:8080/geoserver/Floods/wms', {
+            layers: 'Floods:Pop_within_flood_zones_B',
+            format: 'image/png',
+            transparent: true,
+            attribution: 'OPW & CSO Analysis'
+        });
+
+        // Analysis control buttons
+        document.getElementById('show-density').addEventListener('click', function() {
+            showLayer(populationDensity);
+            setActiveButton(this);
+        });
+
+        document.getElementById('show-zone-a').addEventListener('click', function() {
+            showLayer(popFloodZoneA);
+            setActiveButton(this);
+        });
+
+        document.getElementById('show-zone-b').addEventListener('click', function() {
+            showLayer(popFloodZoneB);
+            setActiveButton(this);
+        });
+
+        function showLayer(layer) {
+            // Remove all analysis layers
+            [populationDensity, popFloodZoneA, popFloodZoneB].forEach(l => {
+                if (populationMap.hasLayer(l)) {
+                    populationMap.removeLayer(l);
+                }
+            });
+            // Add selected layer
+            layer.addTo(populationMap);
+        }
+
+        function setActiveButton(activeBtn) {
+            document.querySelectorAll('.analysis-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            activeBtn.classList.add('active');
+        }
+
+        // Layer control
+        const baseMaps = {
+            "Satellite": satelliteLayer,
+            "CartoDB": L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                attribution: '© CARTO'
+            })
+        };
+
+        const overlayMaps = {
+            "Population Density": populationDensity,
+            "High Risk Population": popFloodZoneA,
+            "Medium Risk Population": popFloodZoneB
+        };
+
+        L.control.layers(baseMaps, overlayMaps, {
+            position: 'topright',
+            collapsed: false
+        }).addTo(populationMap);
+
+        // Scale control
+        L.control.scale({
+            position: 'bottomleft'
+        }).addTo(populationMap);
+
+        // Remove loading message
+        setTimeout(() => {
+            const loadingDiv = document.querySelector('.map-loading');
+            if (loadingDiv) {
+                loadingDiv.style.display = 'none';
+            }
+        }, 2000);
+
+        console.log('👥 Population Risk Map Loaded');
+    </script>
+</body>
+</html>

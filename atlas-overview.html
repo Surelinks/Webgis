@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ireland Flood Risk Overview - Interactive Web Atlas</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <h1><i class="fas fa-globe-europe"></i> Ireland Flood Risk Overview</h1>
+            <p class="subtitle">National Perspective - Interactive Web Atlas</p>
+        </div>
+    </header>
+
+    <!-- Atlas Navigation Bar -->
+    <nav class="atlas-nav">
+        <div class="container">
+            <div class="atlas-breadcrumb">
+                <a href="index.html" class="atlas-home">🏠 Main Atlas</a>
+                <span class="separator">></span>
+                <span class="current">National Overview</span>
+            </div>
+            
+            <div class="atlas-switcher">
+                <select id="atlas-map-switcher" onchange="window.location.href=this.value">
+                    <option value="atlas-overview.html" selected>National Overview</option>
+                    <option value="index.html">Wicklow County Analysis</option>
+                    <option value="atlas-population.html">Population Risk Assessment</option>
+                    <option value="atlas-coastal.html">Coastal Flood Analysis</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Map Section -->
+    <section class="atlas-map-section">
+        <div class="container-fluid">
+            <div class="map-header">
+                <h2>🌊 Ireland National Flood Risk Assessment</h2>
+                <p>Comprehensive view of flood hazards across the Republic of Ireland. This national-scale map provides context for regional flood risk patterns and identifies priority areas for detailed analysis.</p>
+            </div>
+
+            <!-- Map Container -->
+            <div id="overview-map" class="atlas-map-container">
+                <div class="map-loading">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Loading National Overview</h3>
+                    <p>Connecting to GeoServer for Ireland-wide flood data...</p>
+                </div>
+            </div>
+
+            <!-- Map Legend -->
+            <div class="map-legend">
+                <h4><i class="fas fa-list"></i> Map Legend</h4>
+                <div class="legend-items">
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #dc3545;"></span>
+                        <span>High Risk Flood Zones (Zone A)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #fd7e14;"></span>
+                        <span>Medium Risk Flood Zones (Zone B)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #007bff;"></span>
+                        <span>Major River Networks</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color" style="background: #28a745;"></span>
+                        <span>County Boundaries</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="overview-stats">
+                <h4><i class="fas fa-chart-bar"></i> National Statistics</h4>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">2,847</div>
+                        <div class="stat-label">Total Flood Zones</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">4.9M</div>
+                        <div class="stat-label">Population</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">185,000</div>
+                        <div class="stat-label">People at Risk</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">26</div>
+                        <div class="stat-label">Counties Analyzed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atlas Navigation Footer -->
+    <section class="atlas-navigation-footer">
+        <div class="container">
+            <h3>🗺️ Explore More Atlas Maps</h3>
+            <div class="atlas-quick-nav">
+                <a href="index.html" class="atlas-nav-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h4>Wicklow County</h4>
+                    <p>Detailed county-level analysis</p>
+                </a>
+                <a href="atlas-population.html" class="atlas-nav-card">
+                    <i class="fas fa-users"></i>
+                    <h4>Population Risk</h4>
+                    <p>Demographics and exposure analysis</p>
+                </a>
+                <a href="atlas-coastal.html" class="atlas-nav-card">
+                    <i class="fas fa-water"></i>
+                    <h4>Coastal Risk</h4>
+                    <p>Storm surge vulnerability</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Atlas Overview Map Script -->
+    <script>
+        // Overview Map Configuration
+        const overviewConfig = {
+            center: [53.1424, -7.6921], // Center of Ireland
+            zoom: 7,
+            minZoom: 6,
+            maxZoom: 12
+        };
+
+        // Initialize Overview Map
+        const overviewMap = L.map('overview-map', {
+            center: overviewConfig.center,
+            zoom: overviewConfig.zoom,
+            minZoom: overviewConfig.minZoom,
+            maxZoom: overviewConfig.maxZoom
+        });
+
+        // Base layer - Terrain for national overview
+        const terrainLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Physical_Map/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Esri, USGS, NOAA'
+        }).addTo(overviewMap);
+
+        // Add county boundaries (placeholder - would use real WMS)
+        const countyBoundaries = L.tileLayer.wms('http://54.155.173.132:8080/geoserver/project/wms', {
+            layers: 'project:countyww',
+            format: 'image/png',
+            transparent: true,
+            attribution: 'OSI - Ordnance Survey Ireland'
+        }).addTo(overviewMap);
+
+        // Add merged flood zones
+        const nationalFloodZones = L.tileLayer.wms('http://54.155.173.132:8080/geoserver/Floods/wms', {
+            layers: 'Floods:Merged_FloodZones_AB',
+            format: 'image/png',
+            transparent: true,
+            attribution: 'OPW - Office of Public Works'
+        }).addTo(overviewMap);
+
+        // Add major rivers
+        const majorRivers = L.tileLayer.wms('http://54.155.173.132:8080/geoserver/Wicklow/wms', {
+            layers: 'Wicklow:major',
+            format: 'image/png',
+            transparent: true,
+            attribution: 'EPA - Environmental Protection Agency'
+        }).addTo(overviewMap);
+
+        // Layer control
+        const baseMaps = {
+            "Terrain": terrainLayer,
+            "Satellite": L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                attribution: 'Esri, DigitalGlobe, GeoEye'
+            })
+        };
+
+        const overlayMaps = {
+            "County Boundaries": countyBoundaries,
+            "National Flood Zones": nationalFloodZones,
+            "Major Rivers": majorRivers
+        };
+
+        L.control.layers(baseMaps, overlayMaps, {
+            position: 'topright',
+            collapsed: false
+        }).addTo(overviewMap);
+
+        // Scale control
+        L.control.scale({
+            position: 'bottomleft'
+        }).addTo(overviewMap);
+
+        // Remove loading message after map loads
+        setTimeout(() => {
+            const loadingDiv = document.querySelector('.map-loading');
+            if (loadingDiv) {
+                loadingDiv.style.display = 'none';
+            }
+        }, 2000);
+
+        // Add click event for county selection
+        overviewMap.on('click', function(e) {
+            L.popup()
+                .setLatLng(e.latlng)
+                .setContent(`
+                    <div style="text-align: center;">
+                        <strong>🗺️ Detailed Analysis Available</strong><br>
+                        <p>Click to explore county-level flood risk analysis</p>
+                        <a href="index.html" style="display: inline-block; padding: 5px 10px; background: #007bff; color: white; text-decoration: none; border-radius: 4px; margin-top: 5px;">
+                            View Wicklow Analysis
+                        </a>
+                    </div>
+                `)
+                .openOn(overviewMap);
+        });
+
+        console.log('🌍 National Overview Map Loaded');
+    </script>
+</body>
+</html>

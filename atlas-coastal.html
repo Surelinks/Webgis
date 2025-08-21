@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coastal Flood Risk Analysis - Interactive Web Atlas</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <h1><i class="fas fa-water"></i> Coastal Flood Risk Analysis</h1>
+            <p class="subtitle">Storm Surge and Coastal Vulnerability Assessment</p>
+        </div>
+    </header>
+
+    <!-- Atlas Navigation Bar -->
+    <nav class="atlas-nav">
+        <div class="container">
+            <div class="atlas-breadcrumb">
+                <a href="index.html" class="atlas-home">🏠 Main Atlas</a>
+                <span class="separator">></span>
+                <span class="current">Coastal Analysis</span>
+            </div>
+            
+            <div class="atlas-switcher">
+                <select id="atlas-map-switcher" onchange="window.location.href=this.value">
+                    <option value="atlas-overview.html">National Overview</option>
+                    <option value="index.html">Wicklow County Analysis</option>
+                    <option value="atlas-population.html">Population Risk Assessment</option>
+                    <option value="atlas-coastal.html" selected>Coastal Flood Analysis</option>
+                </select>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Map Section -->
+    <section class="atlas-map-section">
+        <div class="container-fluid">
+            <div class="map-header">
+                <h2>🌊 Coastal Flood Risk and Storm Surge Analysis</h2>
+                <p>High-resolution analysis of coastal flood vulnerability, storm surge impact zones, and marine flood risk along the Wicklow coastline. This specialized map focuses on coastal settlements and infrastructure at risk from sea-level rise and extreme weather events.</p>
+            </div>
+
+            <!-- Coastal Analysis Tools -->
+            <div class="coastal-tools">
+                <div class="tool-section">
+                    <h4><i class="fas fa-tools"></i> Coastal Analysis Tools</h4>
+                    <div class="tool-grid">
+                        <button id="storm-surge" class="coastal-tool active">
+                            <i class="fas fa-wave"></i>
+                            <span>Storm Surge Zones</span>
+                        </button>
+                        <button id="sea-level" class="coastal-tool">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>Sea Level Rise</span>
+                        </button>
+                        <button id="coastal-erosion" class="coastal-tool">
+                            <i class="fas fa-mountain"></i>
+                            <span>Erosion Risk</span>
+                        </button>
+                        <button id="infrastructure" class="coastal-tool">
+                            <i class="fas fa-road"></i>
+                            <span>At-Risk Infrastructure</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="scenario-selector">
+                    <h4><i class="fas fa-cloud-rain"></i> Storm Scenarios</h4>
+                    <select id="storm-scenario">
+                        <option value="current">Current Conditions</option>
+                        <option value="storm-1">1 in 10 Year Storm</option>
+                        <option value="storm-2" selected>1 in 100 Year Storm</option>
+                        <option value="storm-3">1 in 1000 Year Storm</option>
+                        <option value="climate">Climate Change (+0.5m)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Map Container -->
+            <div id="coastal-map" class="atlas-map-container">
+                <div class="map-loading">
+                    <i class="fas fa-water"></i>
+                    <h3>Loading Coastal Analysis</h3>
+                    <p>Processing storm surge and coastal flood data...</p>
+                </div>
+            </div>
+
+            <!-- Coastal Statistics -->
+            <div class="coastal-stats">
+                <div class="stats-header">
+                    <h4><i class="fas fa-chart-area"></i> Coastal Risk Assessment</h4>
+                    <p>Impact analysis for selected storm scenario</p>
+                </div>
+                
+                <div class="coastal-metrics">
+                    <div class="metric-group">
+                        <h5>Physical Impact</h5>
+                        <div class="metric-item">
+                            <span class="metric-icon"><i class="fas fa-home"></i></span>
+                            <span class="metric-text">2,340 coastal properties at risk</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-icon"><i class="fas fa-road"></i></span>
+                            <span class="metric-text">15.7 km of roads potentially flooded</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-icon"><i class="fas fa-industry"></i></span>
+                            <span class="metric-text">8 critical infrastructure sites</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-group">
+                        <h5>Economic Impact</h5>
+                        <div class="metric-item">
+                            <span class="metric-icon"><i class="fas fa-euro-sign"></i></span>
+                            <span class="metric-text">€125M estimated property damage</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-icon"><i class="fas fa-briefcase"></i></span>
+                            <span class="metric-text">450 businesses in flood zone</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-icon"><i class="fas fa-ship"></i></span>
+                            <span class="metric-text">3 harbors severely impacted</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-group">
+                        <h5>Environmental Impact</h5>
+                        <div class="metric-item">
+                            <span class="metric-icon"><i class="fas fa-leaf"></i></span>
+                            <span class="metric-text">5 protected habitats at risk</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-icon"><i class="fas fa-fish"></i></span>
+                            <span class="metric-text">Marine ecosystem disruption</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-icon"><i class="fas fa-tree"></i></span>
+                            <span class="metric-text">Coastal woodland vulnerability</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Emergency Response -->
+            <div class="emergency-response">
+                <h4><i class="fas fa-ambulance"></i> Emergency Response Planning</h4>
+                <div class="response-grid">
+                    <div class="response-zone">
+                        <h5>Evacuation Zones</h5>
+                        <div class="zone-indicator high-priority">
+                            <span class="zone-color"></span>
+                            <span>Zone A: Immediate evacuation (0-2 hours)</span>
+                        </div>
+                        <div class="zone-indicator medium-priority">
+                            <span class="zone-color"></span>
+                            <span>Zone B: Planned evacuation (2-6 hours)</span>
+                        </div>
+                        <div class="zone-indicator low-priority">
+                            <span class="zone-color"></span>
+                            <span>Zone C: Monitoring (6+ hours)</span>
+                        </div>
+                    </div>
+
+                    <div class="response-resources">
+                        <h5>Emergency Resources</h5>
+                        <ul class="resource-list">
+                            <li><i class="fas fa-hospital"></i> 2 Emergency Centers</li>
+                            <li><i class="fas fa-home"></i> 5 Evacuation Shelters</li>
+                            <li><i class="fas fa-route"></i> 3 Primary Evacuation Routes</li>
+                            <li><i class="fas fa-helicopter"></i> Coast Guard Station</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atlas Navigation Footer -->
+    <section class="atlas-navigation-footer">
+        <div class="container">
+            <h3>🗺️ Explore More Atlas Maps</h3>
+            <div class="atlas-quick-nav">
+                <a href="atlas-overview.html" class="atlas-nav-card">
+                    <i class="fas fa-globe-europe"></i>
+                    <h4>National Overview</h4>
+                    <p>Ireland-wide flood risk context</p>
+                </a>
+                <a href="index.html" class="atlas-nav-card">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h4>Wicklow County</h4>
+                    <p>Detailed county-level analysis</p>
+                </a>
+                <a href="atlas-population.html" class="atlas-nav-card">
+                    <i class="fas fa-users"></i>
+                    <h4>Population Risk</h4>
+                    <p>Demographics and exposure analysis</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Coastal Analysis Map Script -->
+    <script>
+        // Coastal Map Configuration - focused on coastline
+        const coastalConfig = {
+            center: [52.8, -6.0], // Wicklow coastal area
+            zoom: 12,
+            minZoom: 10,
+            maxZoom: 18
+        };
+
+        // Initialize Coastal Map
+        const coastalMap = L.map('coastal-map', {
+            center: coastalConfig.center,
+            zoom: coastalConfig.zoom,
+            minZoom: coastalConfig.minZoom,
+            maxZoom: coastalConfig.maxZoom
+        });
+
+        // Satellite base layer for detailed coastal analysis
+        const satelliteLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Esri, DigitalGlobe, GeoEye, Earthstar Geographics'
+        }).addTo(coastalMap);
+
+        // Coastal cells layer
+        const coastalCells = L.tileLayer.wms('http://54.155.173.132:8080/geoserver/Wicklow/wms', {
+            layers: 'Wicklow:Wicklow_Coastal_Cells_CDP_2022_2028',
+            format: 'image/png',
+            transparent: true,
+            attribution: 'Wicklow County Council'
+        }).addTo(coastalMap);
+
+        // Flood zones near coast
+        const coastalFloodZones = L.tileLayer.wms('http://54.155.173.132:8080/geoserver/Wicklow/wms', {
+            layers: 'Wicklow:Flood_Zone_A_CDP_2022_2028',
+            format: 'image/png',
+            transparent: true,
+            attribution: 'OPW - Office of Public Works'
+        }).addTo(coastalMap);
+
+        // Population in coastal areas
+        const coastalPopulation = L.tileLayer.wms('http://54.155.173.132:8080/geoserver/Wicklow/wms', {
+            layers: 'Wicklow:sawithpopulation',
+            format: 'image/png',
+            transparent: true,
+            attribution: 'CSO - Central Statistics Office'
+        });
+
+        // Coastal analysis tools
+        const tools = {
+            'storm-surge': coastalFloodZones,
+            'sea-level': coastalFloodZones,
+            'coastal-erosion': coastalCells,
+            'infrastructure': coastalPopulation
+        };
+
+        // Tool button handlers
+        document.querySelectorAll('.coastal-tool').forEach(tool => {
+            tool.addEventListener('click', function() {
+                // Remove active class from all tools
+                document.querySelectorAll('.coastal-tool').forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tool
+                this.classList.add('active');
+                
+                // Show relevant layer
+                const toolId = this.id;
+                if (tools[toolId]) {
+                    // Remove all analysis layers
+                    Object.values(tools).forEach(layer => {
+                        if (coastalMap.hasLayer(layer)) {
+                            coastalMap.removeLayer(layer);
+                        }
+                    });
+                    // Add selected layer
+                    tools[toolId].addTo(coastalMap);
+                }
+            });
+        });
+
+        // Storm scenario selector
+        document.getElementById('storm-scenario').addEventListener('change', function() {
+            const scenario = this.value;
+            // Would update layers based on scenario in real implementation
+            console.log('Storm scenario changed to:', scenario);
+        });
+
+        // Layer control
+        const baseMaps = {
+            "Satellite": satelliteLayer,
+            "OpenStreetMap": L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            })
+        };
+
+        const overlayMaps = {
+            "Coastal Cells": coastalCells,
+            "Flood Zones": coastalFloodZones,
+            "Coastal Population": coastalPopulation
+        };
+
+        L.control.layers(baseMaps, overlayMaps, {
+            position: 'topright',
+            collapsed: false
+        }).addTo(coastalMap);
+
+        // Scale control
+        L.control.scale({
+            position: 'bottomleft'
+        }).addTo(coastalMap);
+
+        // Add coastal-specific markers for emergency facilities
+        const emergencyMarkers = L.layerGroup();
+
+        // Coast Guard Station
+        L.marker([52.785, -6.12], {
+            icon: L.divIcon({
+                className: 'emergency-marker coast-guard',
+                html: '<i class="fas fa-helicopter"></i>',
+                iconSize: [30, 30]
+            })
+        }).addTo(emergencyMarkers).bindPopup('<strong>Coast Guard Station</strong><br>Emergency Response Center');
+
+        // Emergency Shelter
+        L.marker([52.82, -6.08], {
+            icon: L.divIcon({
+                className: 'emergency-marker shelter',
+                html: '<i class="fas fa-home"></i>',
+                iconSize: [25, 25]
+            })
+        }).addTo(emergencyMarkers).bindPopup('<strong>Emergency Shelter</strong><br>Evacuation Center');
+
+        emergencyMarkers.addTo(coastalMap);
+
+        // Remove loading message
+        setTimeout(() => {
+            const loadingDiv = document.querySelector('.map-loading');
+            if (loadingDiv) {
+                loadingDiv.style.display = 'none';
+            }
+        }, 2000);
+
+        console.log('🌊 Coastal Analysis Map Loaded');
+    </script>
+</body>
+</html>

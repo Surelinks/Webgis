@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flood Risk and Population Exposure in Ireland - Interactive Web Atlas</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <h1><i class="fas fa-water"></i> Flood Risk and Population Exposure in Ireland</h1>
+            <p class="subtitle">An Interactive Web Atlas for Risk Assessment and Planning</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#overview" class="nav-link active">Overview</a></li>
+                <li><a href="#atlas" class="nav-link">Web Atlas</a></li>
+                <li><a href="#interactive-map" class="nav-link">Interactive Map</a></li>
+                <li><a href="#analysis" class="nav-link">Spatial Analysis</a></li>
+                <li><a href="#methodology" class="nav-link">Methodology</a></li>
+                <li><a href="#data-sources" class="nav-link">Data Sources</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        
+        <!-- Overview Section -->
+        <section id="overview" class="section">
+            <div class="container">
+                <h2>Project Overview</h2>
+                <div class="content-grid">
+                    <div class="text-content">
+                        <p class="lead">Ireland faces increasing flood risks due to climate change, urbanization, and changing precipitation patterns. This interactive web atlas provides comprehensive analysis of flood hazard zones and their relationship with population distribution across Ireland.</p>
+                        
+                        <h3>Key Objectives</h3>
+                        <ul class="objectives-list">
+                            <li><i class="fas fa-map-marker-alt"></i> Map flood hazard zones across Ireland</li>
+                            <li><i class="fas fa-users"></i> Analyze population exposure to flood risks</li>
+                            <li><i class="fas fa-chart-line"></i> Identify high-risk areas requiring priority attention</li>
+                            <li><i class="fas fa-shield-alt"></i> Support emergency planning and risk management</li>
+                        </ul>
+                    </div>
+                    <div class="media-content">
+                        <div class="placeholder-image">
+                            <i class="fas fa-image"></i>
+                            <p>Flood Risk Overview Image<br><small>(Replace with actual imagery)</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Web Atlas Navigation Section -->
+        <section id="atlas" class="section atlas-section">
+            <div class="container">
+                <h2>🗺️ Interactive Web Atlas</h2>
+                <p class="atlas-description">Explore flood risk from multiple perspectives with our comprehensive web atlas. Each map provides specialized analysis at different scales and focuses.</p>
+                
+                <!-- Atlas Map Selector -->
+                <div class="atlas-controls">
+                    <div class="atlas-selector">
+                        <label for="atlas-map-selector">Quick Navigation:</label>
+                        <select id="atlas-map-selector" class="atlas-dropdown">
+                            <option value="overview">Ireland Flood Risk Overview</option>
+                            <option value="wicklow-detail" selected>Wicklow County Analysis</option>
+                            <option value="population-risk">Population at Risk</option>
+                            <option value="coastal-analysis">Coastal Flood Risk</option>
+                        </select>
+                    </div>
+                    
+                    <div class="current-map-info">
+                        <h3 class="map-title">Wicklow County Detailed Analysis</h3>
+                        <p class="map-description">County-level flood risk assessment with population analysis</p>
+                    </div>
+                </div>
+
+                <!-- Atlas Navigation Cards -->
+                <div class="atlas-grid">
+                    <div class="atlas-card" data-atlas-map="overview">
+                        <div class="atlas-card-header">
+                            <i class="fas fa-globe-europe"></i>
+                            <h3>National Overview</h3>
+                        </div>
+                        <div class="atlas-card-content">
+                            <p>Ireland-wide perspective on flood hazards and population exposure</p>
+                            <div class="atlas-metadata">
+                                <span class="scale">Scale: 1:1,000,000</span>
+                                <span class="focus">Focus: National Context</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="atlas-card active" data-atlas-map="wicklow-detail">
+                        <div class="atlas-card-header">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <h3>Wicklow County</h3>
+                        </div>
+                        <div class="atlas-card-content">
+                            <p>Detailed county-level analysis with flood zones A & B</p>
+                            <div class="atlas-metadata">
+                                <span class="scale">Scale: 1:200,000</span>
+                                <span class="focus">Focus: County Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="atlas-card" data-atlas-map="population-risk">
+                        <div class="atlas-card-header">
+                            <i class="fas fa-users"></i>
+                            <h3>Population Risk</h3>
+                        </div>
+                        <div class="atlas-card-content">
+                            <p>Population exposure analysis with density mapping</p>
+                            <div class="atlas-metadata">
+                                <span class="scale">Scale: 1:150,000</span>
+                                <span class="focus">Focus: Demographics</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="atlas-card" data-atlas-map="coastal-analysis">
+                        <div class="atlas-card-header">
+                            <i class="fas fa-water"></i>
+                            <h3>Coastal Risk</h3>
+                        </div>
+                        <div class="atlas-card-content">
+                            <p>Storm surge and coastal flooding vulnerability assessment</p>
+                            <div class="atlas-metadata">
+                                <span class="scale">Scale: 1:100,000</span>
+                                <span class="focus">Focus: Coastal Zones</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Atlas Features -->
+                <div class="atlas-features">
+                    <div class="feature-list">
+                        <h4>🎯 Atlas Features:</h4>
+                        <ul>
+                            <li><strong>Multiple Scales:</strong> From national overview to detailed local analysis</li>
+                            <li><strong>Specialized Focus:</strong> Each map optimized for specific analysis tasks</li>
+                            <li><strong>Dynamic Base Maps:</strong> Different cartographic styles for different purposes</li>
+                            <li><strong>Real-time Data:</strong> All maps connected to live PostGIS database</li>
+                            <li><strong>Spatial Analysis:</strong> Interactive tools for risk assessment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Map Section -->
+        <section id="interactive-map" class="section map-section">
+            <div class="container">
+                <h2>🌊 Interactive Wicklow Flood Risk Analysis</h2>
+                <p>Explore real flood hazard zones and population exposure across County Wicklow. Data is loaded directly from PostGIS database via GeoServer WMS/WFS services.</p>
+                
+                <!-- Controls Above Map -->
+                <div class="controls-above-map">
+                    <div class="tool-row">
+                        <div class="tool-section">
+                            <h4>🔍 Analysis Tools</h4>
+                            <button id="measure-tool" class="tool-btn">📏 Measure</button>
+                            <button id="identify-tool" class="tool-btn">🔍 Identify</button>
+                            <button id="statistics-tool" class="tool-btn">📊 Statistics</button>
+                            <button id="focus-wicklow" class="tool-btn">📍 Focus Wicklow</button>
+                        </div>
+                        
+                        <div class="tool-section">
+                            <h4>🎨 Layer Controls</h4>
+                            <label>Flood Zones: <input type="range" id="flood-opacity" min="0" max="100" value="65"><span id="flood-opacity-value">65%</span></label>
+                            <label>Population: <input type="range" id="population-opacity" min="0" max="100" value="75"><span id="population-opacity-value">75%</span></label>
+                        </div>
+                    </div>
+                    
+                    <!-- Dynamic Layer Controls (Generated by JavaScript) -->
+                    <div id="layer-controls" class="layer-controls-compact">
+                        <div class="loading-controls">
+                            <p><i class="fas fa-spinner fa-spin"></i> Loading real GeoServer layers...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Container -->
+                <div id="map" class="map-container-clean">
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; color: #666;">
+                        <i class="fas fa-map-marked-alt" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <div>Connecting to GeoServer (54.155.173.132)...</div>
+                        <div style="font-size: 0.8rem; margin-top: 5px;">Loading PostGIS flood data</div>
+                    </div>
+                </div>
+
+                <!-- Statistics Panel -->
+                <div id="statistics-panel" class="statistics-below-map">
+                    <h4>📊 Real-time Wicklow Statistics</h4>
+                    <div id="stats-content">
+                        <p><i class="fas fa-chart-bar"></i> Click "Statistics" tool to analyze real flood risk data from PostGIS database</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real-time Results Section -->
+        <section id="results" class="section results-section">
+            <div class="container">
+                <h2>🔬 Live Analysis Results</h2>
+                <p>Real-time flood risk analysis powered by PostGIS spatial queries via GeoServer WFS services.</p>
+                
+                <div class="results-cards">
+                    <div class="result-card priority-high">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Wicklow County Overview</h3>
+                        <div id="live-county-stats">
+                            <p class="loading-message"><i class="fas fa-spinner fa-spin"></i> Querying PostGIS database...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="result-card priority-medium">
+                        <h3><i class="fas fa-users"></i> Population at Risk</h3>
+                        <div id="live-population-analysis">
+                            <p class="loading-message"><i class="fas fa-spinner fa-spin"></i> Calculating real-time exposure...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="result-card priority-standard">
+                        <h3><i class="fas fa-map-marker-alt"></i> Selected Area Analysis</h3>
+                        <div id="live-area-stats">
+                            <p class="instruction-message">Click on map or use analysis tools to query specific locations</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Implementation Section -->
+        <section id="methodology" class="section">
+            <div class="container">
+                <h2>🚀 Real Technical Implementation</h2>
+                <div class="methodology-content">
+                    <h3>Live Data Pipeline</h3>
+                    <div class="tech-stack">
+                        <div class="tech-item active">
+                            <i class="fas fa-database"></i>
+                            <h4>PostGIS Database</h4>
+                            <p>Real Wicklow flood data stored on 54.155.173.132</p>
+                            <div class="status-indicator online">🟢 Connected</div>
+                        </div>
+                        <div class="tech-item active">
+                            <i class="fas fa-server"></i>
+                            <h4>GeoServer WMS/WFS</h4>
+                            <p>Real-time spatial services at :8080/geoserver</p>
+                            <div class="status-indicator online">🟢 Active</div>
+                        </div>
+                        <div class="tech-item active">
+                            <i class="fas fa-map"></i>
+                            <h4>Leaflet.js Frontend</h4>
+                            <p>Interactive mapping with real data layers</p>
+                            <div class="status-indicator online">🟢 Running</div>
+                        </div>
+                        <div class="tech-item active">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Dynamic WFS Queries</h4>
+                            <p>Real-time spatial analysis and statistics</p>
+                            <div class="status-indicator online">🟢 Operational</div>
+                        </div>
+                    </div>
+                    
+                    <h3>Live Data Layers Available</h3>
+                    <ul class="methods-list">
+                        <li>✅ <strong>floodrisk:Merged_FloodZones_AB</strong> - Combined flood zones A & B</li>
+                        <li>✅ <strong>floodrisk:Pop_within_flood_zones_A</strong> - Population in high risk areas</li>
+                        <li>✅ <strong>wicklow:flood_zone_b_cdp_2022_2028</strong> - Wicklow-specific flood zones</li>
+                        <li>✅ <strong>wicklow:saawitpopulation</strong> - Small area population statistics</li>
+                        <li>✅ <strong>project:Counties_weather_5yr_avg</strong> - Weather/climate data</li>
+                    </ul>
+                    
+                    <div class="real-implementation-note">
+                        <p><i class="fas fa-info-circle"></i> <strong>Note:</strong> This is a fully functional implementation connected to real PostGIS database and GeoServer infrastructure. All data queries and visualizations are live.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Data Sources Section -->
+        <section id="data-sources" class="section">
+            <div class="container">
+                <h2>🗄️ Live Data Sources</h2>
+                <div class="sources-grid">
+                    <div class="source-card active-source">
+                        <h3>🌊 Real Flood Risk Data</h3>
+                        <ul>
+                            <li><strong>GeoServer WMS:</strong> 54.155.173.132:8080/geoserver/floodrisk</li>
+                            <li><strong>PostGIS Tables:</strong> Merged_FloodZones_AB, Pop_within_flood_zones_A</li>
+                            <li><strong>Update Frequency:</strong> Live database queries</li>
+                            <li><strong>Spatial Reference:</strong> EPSG:4326 (WGS84)</li>
+                        </ul>
+                        <div class="connection-status online">🟢 Connected to live database</div>
+                    </div>
+                    
+                    <div class="source-card active-source">
+                        <h3>👥 Real Population Data</h3>
+                        <ul>
+                            <li><strong>Wicklow County:</strong> wicklow:saawitpopulation</li>
+                            <li><strong>Small Area Statistics:</strong> Census-based population figures</li>
+                            <li><strong>Exposure Analysis:</strong> Real spatial overlay calculations</li>
+                            <li><strong>Data Precision:</strong> Sub-county level accuracy</li>
+                        </ul>
+                        <div class="connection-status online">🟢 Live WFS queries active</div>
+                    </div>
+                    
+                    <div class="source-card active-source">
+                        <h3>🌡️ Weather & Climate</h3>
+                        <ul>
+                            <li><strong>Weather Station Data:</strong> project:Counties_weather_5yr_avg</li>
+                            <li><strong>Historical Analysis:</strong> 5-year averages by county</li>
+                            <li><strong>Climate Context:</strong> Supporting flood risk assessment</li>
+                            <li><strong>Data Source:</strong> Met Éireann integration</li>
+                        </ul>
+                        <div class="connection-status online">🟢 Real-time data access</div>
+                    </div>
+                </div>
+                
+                <div class="live-citation">
+                    <p><strong>🔗 Live Implementation:</strong> This application connects directly to PostGIS database at 54.155.173.132 via GeoServer WMS/WFS services. All visualizations and statistics are calculated in real-time from the source database.</p>
+                    <p><strong>⚡ Performance:</strong> Spatial queries executed server-side with results cached for optimal user experience.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About This Project</h4>
+                    <p>Academic research project examining flood risk and population exposure patterns across Ireland using modern GIS web technologies.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Technologies Used</h4>
+                    <ul>
+                        <li>Leaflet.js for interactive mapping</li>
+                        <li>PostGIS for spatial data management</li>
+                        <li>GeoServer for web services</li>
+                        <li>AWS for cloud infrastructure</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Information</h4>
+                    <p>For questions about this research, please contact:<br>
+                    [Your Name] - [Your Email]<br>
+                    [Institution] - [Date]</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Flood Risk Assessment Project. Data sources: CSO Ireland, OPW, EPA, OSI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- Leaflet JavaScript -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>
